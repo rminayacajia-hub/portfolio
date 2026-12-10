@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<!--
+  PORTAFOLIO RAFAEL MINAYA — refactorizado con principios SOLID.
+  Este archivo contiene SOLO marcado (SRP a nivel de archivo):
+    · Presentación → css/styles.css
+    · Comportamiento → js/ (ES modules) — ver ARQUITECTURA.md
+  Nota: los ES modules exigen servir el sitio por HTTP (npm start).
+-->
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rafael Minaya — Ingeniero en Desarrollo de Software</title>
+<meta name="description" content="Portafolio de Rafael Minaya: Ingeniero en Desarrollo de Software full-stack. Angular, ASP.NET Core, PHP/Laravel, Python con IA y Android con Kotlin." />
+<meta property="og:title" content="Rafael Minaya — Ingeniero en Desarrollo de Software" />
+<meta property="og:description" content="Desarrollador full-stack: Angular · .NET · PHP · Python · Kotlin. Interfaces que enamoran, backends que escalan." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c3aed'/%3E%3Cstop offset='.5' stop-color='%23ec4899'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Ctext x='50' y='68' font-size='52' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#inicio" class="logo"><span class="brackets">&lt;</span><span class="grad-text">rminaya</span><span class="brackets">/&gt;</span></a>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#inicio" class="active">Inicio</a></li>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#contacto" class="nav-cta">Hablemos 💬</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="inicio">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
+  <div class="container hero-grid">
+    <div>
+      <span class="badge"><span class="pulse"></span> Disponible para nuevas oportunidades</span>
+      <h1>Hola, soy <span class="grad-text">Rafael Minaya</span> 👋<br/>Construyo ideas en código.</h1>
+      <div class="typewriter-line"><span id="typewriter"></span><span class="caret"></span></div>
+      <p class="lead">Ingeniero en Desarrollo de Software full-stack. Construyo APIs con .NET y PHP, interfaces con Angular, apps Android con Kotlin y soluciones con IA en Python — siempre con foco en calidad y seguridad.</p>
+      <div class="hero-actions">
+        <a href="#proyectos" class="btn btn-primary">🚀 Ver proyectos</a>
+        <a href="#contacto" class="btn btn-ghost">✉️ Contáctame</a>
+      </div>
+      <div class="hero-socials">
+        <a href="https://github.com/rminayacajia-hub" target="_blank" rel="noopener" class="social-btn" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/rafael-minaya-cajia" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        </a>
+        <a href="https://wa.me/593994217283?text=Hola%20Rafael%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20contigo." target="_blank" rel="noopener" class="social-btn wa" aria-label="WhatsApp" title="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <a href="#contacto" class="social-btn" aria-label="Email" title="Email">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 5-8-5V6l8 5 8-5v2.24z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <img src="assets/hero-workspace.jpg" alt="Ilustración colorida de un espacio de desarrollo de software" />
+      </div>
+      <span class="float-chip chip-1">🅰️ Angular</span>
+      <span class="float-chip chip-2">⚙️ .NET 8</span>
+      <span class="float-chip chip-3">🐍 Python</span>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="wheel"></div>desliza</div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee" id="marquee">
+    <span><i>⚙️</i> C#</span><span><i>🟣</i> .NET 8</span><span><i>🅰️</i> Angular</span><span><i>🔷</i> TypeScript</span><span><i>🐘</i> PHP 8</span><span><i>📦</i> Laravel</span><span><i>🐍</i> Python</span><span><i>⚡</i> FastAPI</span><span><i>📱</i> Kotlin</span><span><i>🗄️</i> MySQL</span><span><i>⚛️</i> React</span><span><i>🐳</i> Docker</span><span><i>🔀</i> Git</span>
+  </div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<section id="sobre-mi">
+  <div class="container">
+    <span class="section-tag reveal">Sobre mí</span>
+    <h2 class="section-title reveal">Ingeniero por título, <span class="grad-text">creador por vocación</span></h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>Soy <strong>Rafael Minaya</strong>, Ingeniero en Desarrollo de Software enfocado en el desarrollo <strong>full-stack</strong>. Llevo proyectos del boceto a producción: diseño la interfaz en Angular, construyo la API en ASP.NET Core o PHP, modelo la base de datos y cuido la calidad de cada entrega.</p>
+        <p>En <strong>GuíaVital</strong>, mi proyecto de titulación — un asistente de salud pública con IA generativa — lideré el área de <strong>QA &amp; Security</strong>: pruebas automatizadas, evaluación de pipelines RAG y cumplimiento de buenas prácticas OWASP. Me obsesionan el código limpio y el software en el que se puede confiar.</p>
+        <ul class="about-points">
+          <li><span class="ico">🎓</span><div><strong>Ingeniería en Desarrollo de Software</strong><small>Universidad Regional Autónoma de los Andes (UNIANDES).</small></div></li>
+          <li><span class="ico">🧩</span><div><strong>Full-stack de punta a punta</strong><small>Angular en el front, .NET / PHP en el back, MySQL en los datos.</small></div></li>
+          <li><span class="ico">🛡️</span><div><strong>QA &amp; Security</strong><small>Pruebas automatizadas, evaluación RAG y buenas prácticas OWASP.</small></div></li>
+          <li><span class="ico">📱</span><div><strong>Más allá de la web</strong><small>Apps Android nativas con Kotlin y soluciones de IA con Python.</small></div></li>
+        </ul>
+      </div>
+      <div class="stats">
+        <div class="stat reveal" data-delay="1"><b class="grad-text" data-count="32" data-suffix="">0</b><span>Repos públicos en GitHub</span></div>
+        <div class="stat reveal" data-delay="2"><b class="grad-text" data-count="8" data-suffix="">0</b><span>Lenguajes en mi stack</span></div>
+        <div class="stat reveal" data-delay="2"><b class="grad-text" data-count="100" data-suffix="%">0</b><span>Compromiso con la calidad</span></div>
+        <div class="stat reveal" data-delay="3"><b class="grad-text">∞</b><span>Curiosidad por aprender</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills">
+  <div class="container">
+    <span class="section-tag reveal">Skills</span>
+    <h2 class="section-title reveal">Mi caja de <span class="grad-text">herramientas</span> 🧰</h2>
+    <p class="section-sub reveal">Tecnologías que uso en proyectos reales, del píxel al servidor y del servidor al bolsillo.</p>
+    <div class="skills-grid">
+      <article class="skill-card front reveal" data-delay="1">
+        <div class="skill-ico">🎨</div>
+        <h3>Frontend</h3>
+        <p>Interfaces rápidas y accesibles: del componente a la experiencia completa.</p>
+        <div class="chips">
+          <span class="chip">Angular 20</span><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">JavaScript</span><span class="chip">HTML5 / CSS3</span><span class="chip">Bootstrap</span><span class="chip">Vite</span>
+        </div>
+      </article>
+      <article class="skill-card back reveal" data-delay="2">
+        <div class="skill-ico">⚙️</div>
+        <h3>Backend</h3>
+        <p>APIs REST robustas con bases de datos bien modeladas, pensadas para escalar.</p>
+        <div class="chips">
+          <span class="chip">C# / ASP.NET Core 8</span><span class="chip">Entity Framework</span><span class="chip">PHP 8</span><span class="chip">Laravel</span><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">MySQL</span><span class="chip">Swagger</span>
+        </div>
+      </article>
+      <article class="skill-card tools reveal" data-delay="3">
+        <div class="skill-ico">📱</div>
+        <h3>Mobile &amp; QA</h3>
+        <p>Apps nativas y software confiable: pruebas, seguridad y despliegue continuo.</p>
+        <div class="chips">
+          <span class="chip">Kotlin</span><span class="chip">Android</span><span class="chip">Docker</span><span class="chip">Pruebas automatizadas</span><span class="chip">OWASP</span><span class="chip">Git / GitHub</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="proyectos">
+  <div class="container">
+    <span class="section-tag reveal">Proyectos</span>
+    <h2 class="section-title reveal">Cosas que he <span class="grad-text">construido</span> 🛠️</h2>
+    <p class="section-sub reveal">Proyectos reales de mi GitHub: del full-stack empresarial a la IA aplicada a la salud. Pasa el cursor por encima para ver los enlaces.</p>
+    <div class="projects-grid">
+      <article class="project reveal" data-delay="1">
+        <div class="project-cover">
+          <span class="project-badge">🎓 Titulación · IA + Salud</span>
+          <img src="assets/project-guiavital.jpg" alt="Vista previa del proyecto GuíaVital" loading="lazy" />
+          <div class="project-links">
+            <a href="https://github.com/rminayacajia-hub/asistente-salud-dengue" target="_blank" rel="noopener">&lt;/&gt; Ver código</a>
+          </div>
+        </div>
+        <div class="project-body">
+          <h3>GuíaVital · Asistente de Salud</h3>
+          <p>Asistente conversacional de orientación en salud pública sobre dengue: triaje determinista de signos de alarma, RAG con IA generativa y geolocalización hospitalaria. Mi rol: <strong>QA &amp; Security Lead</strong>.</p>
+          <div class="project-tags"><span class="tag-v">Python</span><span class="tag-p">FastAPI</span><span class="tag-c">IA · RAG</span><span class="tag-a">Docker</span></div>
+        </div>
+      </article>
+      <article class="project reveal" data-delay="2">
+        <div class="project-cover">
+          <img src="assets/project-facturacion.jpg" alt="Vista previa del sistema de facturación" loading="lazy" />
+          <div class="project-links">
+            <a href="https://github.com/rminayacajia-hub/Impresion-Facturacion" target="_blank" rel="noopener">🅰️ Frontend</a>
+            <a href="https://github.com/rminayacajia-hub/Imprecion_Facturacion_Backend" target="_blank" rel="noopener">⚙️ Backend</a>
+          </div>
+        </div>
+        <div class="project-body">
+          <h3>Sistema de Facturación</h3>
+          <p>Sistema full-stack de facturación e impresión: SPA en Angular y API REST en ASP.NET Core 8 con Entity Framework, MySQL y documentación Swagger.</p>
+          <div class="project-tags"><span class="tag-v">Angular</span><span class="tag-p">C# · .NET 8</span><span class="tag-c">MySQL</span><span class="tag-a">EF Core</span></div>
+        </div>
+      </article>
+      <article class="project reveal" data-delay="3">
+        <div class="project-cover">
+          <img src="assets/project-android.jpg" alt="Vista previa de las apps Android" loading="lazy" />
+          <div class="project-links">
+            <a href="https://github.com/rminayacajia-hub/Practica_Android" target="_blank" rel="noopener">📱 App Kotlin</a>
+            <a href="https://github.com/rminayacajia-hub/Android_Crud" target="_blank" rel="noopener">🐘 API PHP</a>
+          </div>
+        </div>
+        <div class="project-body">
+          <h3>Apps Android + API PHP</h3>
+          <p>Apps Android nativas en Kotlin — quiz, CRUD y práctica de componentes — consumiendo web services en PHP con MySQL: el ciclo móvil completo.</p>
+          <div class="project-tags"><span class="tag-v">Kotlin</span><span class="tag-p">Android</span><span class="tag-c">PHP</span><span class="tag-a">MySQL</span></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="more-projects">
+      <a class="more-row reveal" href="https://github.com/rminayacajia-hub/FrontEndClientes" target="_blank" rel="noopener">
+        <div><strong>Gestión de Clientes</strong><small>Angular 20 con SSR + backend ASP.NET Core · front y back en mi GitHub</small></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="more-row reveal" data-delay="1" href="https://github.com/rminayacajia-hub/RIMEROS_PASOS_CON_LARAVEL" target="_blank" rel="noopener">
+        <div><strong>Primeros Pasos con Laravel</strong><small>PHP · Laravel · Vite · pruebas con PHPUnit</small></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="more-row reveal" data-delay="2" href="https://github.com/rminayacajia-hub/opencode-web" target="_blank" rel="noopener">
+        <div><strong>OpenCode Web</strong><small>React 19 · Vite · proyecto frontend moderno</small></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="more-row reveal" data-delay="3" href="https://github.com/rminayacajia-hub/Autenticacion_en_PHP" target="_blank" rel="noopener">
+        <div><strong>Autenticación &amp; CRUD en PHP 8</strong><small>PHP · POO · PDO · sesiones y acceso a datos seguro</small></div>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+
+    <div class="projects-cta reveal">
+      <a href="https://github.com/rminayacajia-hub?tab=repositories" target="_blank" rel="noopener" class="btn btn-primary">Ver los 32 repositorios en GitHub →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contacto">
+  <div class="container">
+    <div class="contact-panel reveal">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2>¿Tienes una idea?<br/>Hagámosla realidad ✨</h2>
+          <p>Estoy abierto a oportunidades laborales, freelance y colaboraciones interesantes. Escríbeme y te respondo pronto.</p>
+          <div class="contact-chips">
+            <button class="email-chip" type="button" data-copy="r.minaya.cajia@gmail.com">
+              ✉️ r.minaya.cajia@gmail.com <small>· clic para copiar</small>
+            </button>
+            <button class="email-chip" type="button" data-copy="+593994217283">
+              📱 +593 99 421 7283 <small>· clic para copiar</small>
+            </button>
+          </div>
+          <a href="https://wa.me/593994217283?text=Hola%20Rafael%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20contigo." target="_blank" rel="noopener" class="btn btn-whatsapp contact-wa">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Escríbeme por WhatsApp
+          </a>
+          <div class="contact-socials">
+            <a href="https://github.com/rminayacajia-hub" target="_blank" rel="noopener" class="social-btn" aria-label="GitHub" title="GitHub">
+              <svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/rafael-minaya-cajia" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn" title="LinkedIn">
+              <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+            </a>
+            <a href="https://wa.me/593994217283?text=Hola%20Rafael%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20contigo." target="_blank" rel="noopener" class="social-btn wa" aria-label="WhatsApp" title="WhatsApp">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </a>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm" action="/api/contact" method="POST" novalidate>
+          <input type="text" 
+                 name="name" 
+                 id="cfName" 
+                 placeholder="Tu nombre" 
+                 required 
+                 maxlength="50"
+                 pattern="[a-zA-Z\s]{2,50}"
+                 title="Solo letras y espacios, entre 2 y 50 caracteres"
+                 autocomplete="name" />
+          <input type="email" 
+                 name="email" 
+                 id="cfEmail" 
+                 placeholder="Tu email" 
+                 required 
+                 maxlength="100"
+                 pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+                 title="Formato de email válido"
+                 autocomplete="email" />
+          <textarea name="message" 
+                    id="cfMsg" 
+                    rows="4" 
+                    placeholder="Cuéntame sobre tu proyecto o propuesta…" 
+                    required 
+                    maxlength="500"
+                    minlength="10"
+                    title="El mensaje debe tener entre 10 y 500 caracteres"></textarea>
+          <button type="submit" class="btn" id="submitBtn">
+            <span id="btnText">Enviar mensaje 🚀</span>
+            <span id="btnLoading" class="loading" style="display: none;">Enviando...</span>
+          </button>
+        </form>
+        <div id="formMessage" class="form-message" style="display: none;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <a href="#inicio" class="logo"><span class="brackets">&lt;</span><span class="grad-text">rminaya</span><span class="brackets">/&gt;</span></a>
+    <p>Hecho con <span class="heart">♥</span> y mucho café · © <span id="year"></span> Rafael Minaya — Ingeniero en Desarrollo de Software</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<button class="to-top" id="toTop" aria-label="Volver arriba">↑</button>
+
+<!-- Comportamiento: ES modules — la raíz de composición es js/main.js -->
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

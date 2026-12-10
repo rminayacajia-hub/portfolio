@@ -1,0 +1,14 @@
+# Portafolio Rafael Minaya
+# Directiva para todos los robots
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /js/
+Disallow: /css/
+Disallow: /assets/
+
+# Sitemap
+Sitemap: https://rminayacajia-hub.github.io/portfolio/sitemap.xml
+
+# Crawl-delay (si es necesario)
+Crawl-delay: 1
