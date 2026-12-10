@@ -1,9 +1,12 @@
 // Script de build para optimizar el portafolio
-const fs = require('fs');
-const path = require('path');
-const { exec } = require('child_process');
-const util = require('util');
+import fs from 'fs';
+import path from 'path';
+import { exec } from 'child_process';
+import util from 'util';
+import { fileURLToPath } from 'url';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 const execAsync = util.promisify(exec);
 
 // Directorios
@@ -63,6 +66,7 @@ async function optimizeJS() {
     const distPath = path.join(jsDistDir, file);
     
     if (fs.existsSync(srcPath)) {
+      fs.mkdirSync(path.dirname(distPath), { recursive: true });
       try {
         await execAsync(`npx terser ${srcPath} -o ${distPath} -c -m`);
         console.log(`✅ ${file} minificado`);
@@ -142,7 +146,7 @@ async function copyHTML() {
   
   // Agregar seguridad headers
   const securityMeta = `
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; object-src 'none"; frame-src 'none'; frame-ancestors 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none';">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta http-equiv="X-Frame-Options" content="DENY">
   <meta http-equiv="X-XSS-Protection" content="1; mode=block">
@@ -151,7 +155,7 @@ async function copyHTML() {
   // Insertar meta tags de seguridad después del title
   htmlContent = htmlContent.replace(
     /<title>.*<\/title>/,
-    '$0' + securityMeta
+    '$&' + securityMeta
   );
   
   fs.writeFileSync(distHtmlPath, htmlContent);
