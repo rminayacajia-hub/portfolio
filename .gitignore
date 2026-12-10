@@ -110,6 +110,8 @@ junit.xml
 # Formulario de contacto (datos sensibles)
 contact-data/
 *.json
+!package.json
+!package-lock.json
 
 # Certificados
 ssl/
